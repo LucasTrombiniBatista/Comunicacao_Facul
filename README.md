@@ -1,18 +1,34 @@
-## Getting Started
+# Comunicação cliente-servidor em TCP
 
-Welcome to the VS Code Java world. Here is a guideline to help you get started to write Java code in Visual Studio Code.
+Trabalho da faculdade (Análise e Desenvolvimento de Sistemas) de Comunicação de Dados: um servidor e um cliente Java que trocam mensagens por **socket TCP** na porta 12345, com `ServerSocket`, `Socket`, `BufferedReader` e `PrintWriter`.
 
-## Folder Structure
+```
+Cliente                             Servidor
+  ── conecta em localhost:12345 ──►  accept()
+  ── "Olá, servidor!" ────────────►  reader.readLine()
+  ◄── "Mensagem recebida com sucesso!"  writer.println()
+  fecha                                fecha e espera o próximo cliente
+```
 
-The workspace contains two folders by default, where:
+O servidor aceita conexões em loop e atende uma por vez, fechando o socket a cada mensagem. O cliente envia uma mensagem fixa e imprime a resposta.
 
-- `src`: the folder to maintain sources
-- `lib`: the folder to maintain dependencies
+## Rodar
 
-Meanwhile, the compiled output files will be generated in the `bin` folder by default.
+Em dois terminais:
 
-> If you want to customize the folder structure, open `.vscode/settings.json` and update the related settings there.
+```bash
+# terminal 1 — servidor
+cd src && javac Server.java && java Server
 
-## Dependency Management
+# terminal 2 — cliente
+cd src && javac Client.java && java Client
+```
 
-The `JAVA PROJECTS` view allows you to manage your dependencies. More details can be found [here](https://github.com/microsoft/vscode-java-dependency#manage-dependencies).
+O cliente usa `localhost` fixo; para testar em outra máquina, troque `hostname` em `src/Client.java`.
+
+## Estrutura
+
+- `src/Server.java`, `src/Client.java` — os dois programas
+- `bin/` e `.class` em `src/` — resíduos de compilação da IDE
+
+> Trabalho acadêmico do curso de ADS. O contexto acadêmico aparece também no README do perfil.
